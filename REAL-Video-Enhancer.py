@@ -47,6 +47,7 @@ from src.DownloadDeps import Dependency, Python, DownloadDependencies
 from src.ui.ProcessTab import ProcessTab
 from src.ui.DownloadTab import DownloadTab
 from src.ui.SettingsTab import SettingsTab, Settings
+from src.ui.LanguageSetting import loadTranslation, addLanguageSetting  # 日本語化フォーク
 from src.ui.HomeTab import HomeTab
 from src.Backendhandler import BackendHandler
 from src.ModelHandler import totalModels
@@ -263,6 +264,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             total_ncnn_gpus=total_ncnn_gpus,
             total_pytorch_gpus=total_pytorch_gpus,
         )
+        addLanguageSetting(self)  # 日本語化フォーク：設定タブに「言語」を追加
         downloadDeps = DownloadDependencies(False)
         self.downloadTab.hideUninstallButtons()
         self.downloadTab.showUninstallButton(self.backends)
@@ -963,26 +965,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 
 
-def load_translation(app):
-    """日本語化フォーク：OS の言語が日本語なら translations/ja.qm を読み込む"""
-    from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
-
-    if QLocale.system().language() != QLocale.Language.Japanese:
-        return
-    # Qt 本体の標準ボタン（Yes / No など）の訳
-    qt_translator = QTranslator(app)
-    if qt_translator.load("qtbase_ja", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
-        app.installTranslator(qt_translator)
-    # アプリの訳
-    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-    translator = QTranslator(app)
-    if translator.load(os.path.join(base_dir, "translations", "ja.qm")):
-        app.installTranslator(translator)
-
-
 def main(file_to_open=None):
     app = QApplication(sys.argv)
-    load_translation(app)
+    loadTranslation(app)  # 日本語化フォーク
     app.setStyle("Fusion")
     app.setPalette(Palette())
 

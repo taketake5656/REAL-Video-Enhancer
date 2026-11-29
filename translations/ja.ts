@@ -107,101 +107,119 @@ Please check logs for more info.</source>
     </message>
 </context>
 <context>
+    <name>LanguageSetting</name>
+    <message>
+        <location filename="../src/ui/LanguageSetting.py" line="77"/>
+        <source>Language</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/LanguageSetting.py" line="87"/>
+        <source>Auto</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/LanguageSetting.py" line="96"/>
+        <source>The language will change after restarting.</source>
+        <translation>再起動後に言語が切り替わります。</translation>
+    </message>
+</context>
+<context>
     <name>Main</name>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="178"/>
+        <location filename="../REAL-Video-Enhancer.py" line="179"/>
         <source>Do you want to use simple installation?
 (Recommended for most users)</source>
         <translation>かんたんインストールを使う？
 （ほとんどの場合はこちらを推奨）</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="195"/>
+        <location filename="../REAL-Video-Enhancer.py" line="196"/>
         <source>Please install at least one backend to enable processing.</source>
         <translation>処理を行うには、バックエンドを 1 つ以上インストールする必要あり。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="275"/>
+        <location filename="../REAL-Video-Enhancer.py" line="277"/>
         <source>Welcome to REAL Video Enhancer!
 Please install at least one backend to get started.</source>
         <translation>REAL Video Enhancer へようこそ
 まずバックエンドを 1 つ以上インストール。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="312"/>
+        <location filename="../REAL-Video-Enhancer.py" line="314"/>
         <source>End time must be greater than start time!</source>
         <translation>終了時間は開始時間より後に設定。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="369"/>
+        <location filename="../REAL-Video-Enhancer.py" line="371"/>
         <source>FPS:</source>
         <translation>FPS：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="370"/>
+        <location filename="../REAL-Video-Enhancer.py" line="372"/>
         <source>Resolution:</source>
         <translation>解像度：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="371"/>
+        <location filename="../REAL-Video-Enhancer.py" line="373"/>
         <source>Frame Count:</source>
         <translation>フレーム数：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="372"/>
+        <location filename="../REAL-Video-Enhancer.py" line="374"/>
         <source>Encoder:</source>
         <translation>エンコーダー：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="373"/>
+        <location filename="../REAL-Video-Enhancer.py" line="375"/>
         <source>Container:</source>
         <translation>コンテナ：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="374"/>
+        <location filename="../REAL-Video-Enhancer.py" line="376"/>
         <source>Color Space:</source>
         <translation>色空間：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="375"/>
+        <location filename="../REAL-Video-Enhancer.py" line="377"/>
         <source>Pixel Format:</source>
         <translation>ピクセルフォーマット：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="376"/>
+        <location filename="../REAL-Video-Enhancer.py" line="378"/>
         <source>HDR:</source>
         <translation>HDR：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="377"/>
+        <location filename="../REAL-Video-Enhancer.py" line="379"/>
         <source>Bit Depth:</source>
         <translation>ビット深度：</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="503"/>
+        <location filename="../REAL-Video-Enhancer.py" line="505"/>
         <source>Video is not loaded!</source>
         <translation>動画が未読み込み。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="507"/>
+        <location filename="../REAL-Video-Enhancer.py" line="509"/>
         <source>Please select at least one model!</source>
         <translation>モデルを 1 つ以上選択。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="531"/>
+        <location filename="../REAL-Video-Enhancer.py" line="533"/>
         <source>Unable to download scene detection model, please check your network and try again.</source>
         <translation>シーン検出モデルをダウンロードできず。ネットワークを確認して再試行。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="538"/>
+        <location filename="../REAL-Video-Enhancer.py" line="540"/>
         <source>Unable to download model, please check your network and try again.</source>
         <translation>モデルをダウンロードできず。ネットワークを確認して再試行。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="558"/>
-        <location filename="../REAL-Video-Enhancer.py" line="572"/>
-        <location filename="../REAL-Video-Enhancer.py" line="587"/>
-        <location filename="../REAL-Video-Enhancer.py" line="601"/>
+        <location filename="../REAL-Video-Enhancer.py" line="560"/>
+        <location filename="../REAL-Video-Enhancer.py" line="574"/>
+        <location filename="../REAL-Video-Enhancer.py" line="589"/>
+        <location filename="../REAL-Video-Enhancer.py" line="603"/>
         <source>Unable to add to render queue.
 Model can&apos;t be downloaded.
 Please check your network and try again.</source>
@@ -210,123 +228,123 @@ Please check your network and try again.</source>
 ネットワークを確認して再試行。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="674"/>
+        <location filename="../REAL-Video-Enhancer.py" line="676"/>
         <source>Skipped (Already in queue): {}</source>
         <translation>スキップ（キューに追加済み）：{}</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="694"/>
+        <location filename="../REAL-Video-Enhancer.py" line="696"/>
         <source>Output file already in queue!</source>
         <translation>この出力ファイルはキューに追加済み。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="702"/>
+        <location filename="../REAL-Video-Enhancer.py" line="704"/>
         <source>{} Added to queue!</source>
         <translation>{} をキューに追加</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="710"/>
+        <location filename="../REAL-Video-Enhancer.py" line="712"/>
         <source>Render queue is empty!</source>
         <translation>レンダーキューが空。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="753"/>
+        <location filename="../REAL-Video-Enhancer.py" line="755"/>
         <source>Please select a video file!</source>
         <translation>動画ファイルを選択。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="764"/>
+        <location filename="../REAL-Video-Enhancer.py" line="766"/>
         <source>No valid videos found in the selected folder!</source>
         <translation>選択したフォルダーに有効な動画なし。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="766"/>
+        <location filename="../REAL-Video-Enhancer.py" line="768"/>
         <source>Loaded {} videos.</source>
         <translation>動画 {} 本を読み込み済み</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="788"/>
+        <location filename="../REAL-Video-Enhancer.py" line="790"/>
         <source>Not a valid input!</source>
         <translation>無効な入力。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="828"/>
+        <location filename="../REAL-Video-Enhancer.py" line="830"/>
         <source>Video files (*.mp4 *.mov *.webm *.mkv);;All Files (*)</source>
         <translation>動画ファイル (*.mp4 *.mov *.webm *.mkv);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="830"/>
+        <location filename="../REAL-Video-Enhancer.py" line="832"/>
         <source>Select File</source>
         <translation>ファイル選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="840"/>
+        <location filename="../REAL-Video-Enhancer.py" line="842"/>
         <source>Select Input Directory</source>
         <translation>入力フォルダー選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="855"/>
+        <location filename="../REAL-Video-Enhancer.py" line="857"/>
         <source>PyTorch Model (*.pth *.safetensors)</source>
         <translation>PyTorch モデル (*.pth *.safetensors)</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="857"/>
+        <location filename="../REAL-Video-Enhancer.py" line="859"/>
         <source>Select PyTorch Model</source>
         <translation>PyTorch モデル選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="863"/>
+        <location filename="../REAL-Video-Enhancer.py" line="865"/>
         <source>Please select a model file!</source>
         <translation>モデルファイルを選択。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="873"/>
-        <location filename="../REAL-Video-Enhancer.py" line="918"/>
+        <location filename="../REAL-Video-Enhancer.py" line="875"/>
+        <location filename="../REAL-Video-Enhancer.py" line="920"/>
         <source>Model imported successfully!
 Please restart the app for the changes to take effect.</source>
         <translation>モデルの読み込み完了
 反映にはアプリの再起動が必要。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="879"/>
-        <location filename="../REAL-Video-Enhancer.py" line="925"/>
+        <location filename="../REAL-Video-Enhancer.py" line="881"/>
+        <location filename="../REAL-Video-Enhancer.py" line="927"/>
         <source>Failed to import model!
 Please try again.</source>
         <translation>モデルの読み込み失敗
 もう一度やり直し。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="884"/>
+        <location filename="../REAL-Video-Enhancer.py" line="886"/>
         <source>NCNN Bin (*.bin)</source>
         <translation>NCNN Bin (*.bin)</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="886"/>
+        <location filename="../REAL-Video-Enhancer.py" line="888"/>
         <source>Select NCNN Bin</source>
         <translation>NCNN の .bin を選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="891"/>
+        <location filename="../REAL-Video-Enhancer.py" line="893"/>
         <source>Please select a bin file!</source>
         <translation>.bin ファイルを選択。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="895"/>
+        <location filename="../REAL-Video-Enhancer.py" line="897"/>
         <source>Select NCNN Param</source>
         <translation>NCNN の .param を選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="900"/>
+        <location filename="../REAL-Video-Enhancer.py" line="902"/>
         <source>Please select a param file!</source>
         <translation>.param ファイルを選択。</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="940"/>
+        <location filename="../REAL-Video-Enhancer.py" line="942"/>
         <source>Select Output Directory</source>
         <translation>出力フォルダー選択</translation>
     </message>
     <message>
-        <location filename="../REAL-Video-Enhancer.py" line="952"/>
+        <location filename="../REAL-Video-Enhancer.py" line="954"/>
         <source>Are you sure you want to exit?</source>
         <translation>終了する？</translation>
     </message>
