@@ -963,8 +963,21 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 
 
+def load_translation(app):
+    """日本語化フォーク：OS の言語が日本語なら translations/ja.qm を読み込む"""
+    from PySide6.QtCore import QLocale, QTranslator
+
+    if QLocale.system().language() != QLocale.Language.Japanese:
+        return
+    base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    translator = QTranslator(app)
+    if translator.load(os.path.join(base_dir, "translations", "ja.qm")):
+        app.installTranslator(translator)
+
+
 def main(file_to_open=None):
     app = QApplication(sys.argv)
+    load_translation(app)
     app.setStyle("Fusion")
     app.setPalette(Palette())
 

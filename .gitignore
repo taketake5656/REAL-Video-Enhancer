@@ -9,3 +9,15 @@ __pycache__/
 build
 dist
 venv
+
+# 日本語化フォーク：リポジトリから起動したときにできるファイル
+mainwindow.py
+resources_rc.py
+bin/
+python/
+models/
+custom_models/
+temp/
+log.txt
+ffmpeg_log.txt
+settings.txt
