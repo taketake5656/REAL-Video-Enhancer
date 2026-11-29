@@ -206,6 +206,7 @@ class PyInstaller(BuildManager):
               "-m PyInstaller" 
             + " REAL-Video-Enhancer.py" 
             + " --icon=icons/logo-v2.ico" 
+            + " --add-data translations/ja.qm:translations" # 日本語化フォーク：翻訳ファイルを同梱
             + " --noconfirm"
             + " --noupx" 
             + " --noconsole" # i think this fixes weird macos dir shit
