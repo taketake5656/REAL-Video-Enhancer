@@ -48,6 +48,7 @@ from src.ui.ProcessTab import ProcessTab
 from src.ui.DownloadTab import DownloadTab
 from src.ui.SettingsTab import SettingsTab, Settings
 from src.ui.LanguageSetting import loadTranslation, addLanguageSetting  # 日本語化フォーク
+from src.ui.ProcessSetting import addProcessSetting  # 日本語化フォーク
 from src.ui.HomeTab import HomeTab
 from src.Backendhandler import BackendHandler
 from src.ModelHandler import totalModels
@@ -265,6 +266,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             total_pytorch_gpus=total_pytorch_gpus,
         )
         addLanguageSetting(self)  # 日本語化フォーク：設定タブに「言語」を追加
+        addProcessSetting(self)  # 日本語化フォーク：処理タブの選択を前回の値に戻す
         downloadDeps = DownloadDependencies(False)
         self.downloadTab.hideUninstallButtons()
         self.downloadTab.showUninstallButton(self.backends)

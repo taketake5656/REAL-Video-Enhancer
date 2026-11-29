@@ -22,4 +22,5 @@ log.txt
 ffmpeg_log.txt
 settings.txt
 language.txt
+process_settings.txt
 *.spec
