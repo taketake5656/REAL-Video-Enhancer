@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import os
 from PySide6.QtWidgets import QMainWindow, QMessageBox
 from .QTcustom import RegularQTPopup, NetworkCheckPopup, remove_combobox_item_by_text
@@ -117,7 +118,7 @@ class DownloadTab:
         reply = QMessageBox.question(
             self.parent,
             "",
-            "Are you sure you want to uninstall?",
+            QCoreApplication.translate("DownloadTab", "Are you sure you want to uninstall?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # type: ignore
         )
@@ -189,7 +190,7 @@ class DownloadTab:
 
         if not pytorch_ver:
             RegularQTPopup(
-                "Please select a valid PyTorch version from the dropdown."
+                QCoreApplication.translate("DownloadTab", "Please select a valid PyTorch version from the dropdown.")
             )
             return
         if current_pytorch_backend == "cuda" or dep.lower() == "tensorrt":
@@ -208,7 +209,7 @@ class DownloadTab:
             return_code = self.downloadDeps.downloadPythonDeps(dep, pytorch_ver.torch_version, torchvision_ver, pytorch_backend.lower(), install)
             if return_code == 0 and not self.skip_info_popup:
                 RegularQTPopup(
-                    "Download Complete\nPlease restart the application to apply changes."
+                    QCoreApplication.translate("DownloadTab", "Download Complete\nPlease restart the application to apply changes.")
                 )
             elif return_code != 0:
-                RegularQTPopup("Download Failed!\nPlease check logs for more info.")
+                RegularQTPopup(QCoreApplication.translate("DownloadTab", "Download Failed!\nPlease check logs for more info."))

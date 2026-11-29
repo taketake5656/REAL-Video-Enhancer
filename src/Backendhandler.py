@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import os
 
 from .constants import BACKEND_PATH, PYTHON_EXECUTABLE_PATH, PYTHON_DIRECTORY, PLATFORM, IS_INSTALLED, IS_FLATPAK, HAS_NETWORK_ON_STARTUP, CWD
@@ -28,7 +29,7 @@ class BackendHandler:
         return_code = str(output.getReturnCode()).strip()
         output: str = output.getOutput()
         if "ERROR" in output or "TRACEBACK" in output or return_code == "1":
-            TextOutputPopup(f"ERROR DETECTED IN BACKEND SETUP!\n{output}", title="FATAL ERROR")
+            TextOutputPopup(QCoreApplication.translate("Backendhandler", "ERROR DETECTED IN BACKEND SETUP!\n{}").format(output), title=QCoreApplication.translate("Backendhandler", "FATAL ERROR"))
             exit(1)
         
         output = output.split(" ")

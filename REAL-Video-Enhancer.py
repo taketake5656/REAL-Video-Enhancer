@@ -12,7 +12,7 @@ os.environ["PYTHONNOUSERSITE"] = "1" # Prevents python from installing packages 
 os.environ["PYTHONIOENCODING"] = "utf-8"
 os.environ["NVIDIA_TENSORRT_DISABLE_INTERNAL_PIP"] = "0"
 os.environ["PYTHON_JIT"] = "1" # enable python's experimental JIT for better performance in python 3.13
-from PySide6.QtCore import QLockFile
+from PySide6.QtCore import QLockFile, QCoreApplication
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -175,7 +175,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             reply = QMessageBox.question(
             self,
             "",
-            "Do you want to use simple installation?\n(Recommended for most users)",
+            QCoreApplication.translate("Main", "Do you want to use simple installation?\n(Recommended for most users)"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # type: ignore
             )
@@ -192,7 +192,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 self.stackedWidget.setCurrentIndex(4)
                 self.homeBtn.setChecked(False)
                 self.downloadBtn.setChecked(True)
-                self.processBtn.setToolTip("Please install at least one backend to enable processing.")
+                self.processBtn.setToolTip(QCoreApplication.translate("Main", "Please install at least one backend to enable processing."))
                 self.processBtn.setToolTipDuration(0)
 
 
@@ -272,7 +272,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.animationHandler.fadeInAnimation(self)
 
         if not self.anyBackendsInstalled:
-            RegularQTPopup("Welcome to REAL Video Enhancer!\nPlease install at least one backend to get started.")
+            RegularQTPopup(QCoreApplication.translate("Main", "Welcome to REAL Video Enhancer!\nPlease install at least one backend to get started."))
 
         # these additions are not ready for stable rve just yet.
         #self.denoiseContainer.setVisible(False)
@@ -309,7 +309,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         FileHandler().removeFile(renderOptions.outputPath)
         renderOptions.endTime = self.endTimeSpinBox.value()
         if renderOptions.endTime <= renderOptions.startTime:
-            NotificationOverlay("End time must be greater than start time!", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "End time must be greater than start time!"), self, timeout=1500)
             return
 
 
@@ -366,15 +366,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             scale = self.getUpscaleModelScale(upscaleModelName)
             new_bitrate = 8 if "10" not in self.settingsTab.in_pix_fmt else 10
             inputText = (
-                f"FPS: {round(self.videoFps, 0)} -> {round(self.videoFps * interpolateTimes, 0) if not self.sloMoModeCheckBox.isChecked() else round(self.videoFps, 0)}\n"
-                + f"Resolution: {self.videoWidth}x{self.videoHeight} -> {self.videoWidth * scale}x{self.videoHeight * scale}\n"
-                + f"Frame Count: {self.videoFrameCount} -> {int(round(self.videoFrameCount * interpolateTimes, 0))}\n"
-                + f"Encoder: {self.videoEncoder} -> {self.settings.settings['encoder']}\n"
-                + f"Container: {self.videoContainer} -> {self.settings.settings['video_container']}\n"
-                + f"Color Space: {self.colorSpace} -> {self.colorSpace}\n"
-                + f"Pixel Format: {self.settingsTab.in_pix_fmt} -> {self.settingsTab.out_pixel_fmt}\n"
-                + f"HDR: {self.videoHDR} -> {self.videoHDR if self.settings.settings['auto_hdr_mode'] == 'True' else 'False'}\n"
-                + f"Bit Depth: {self.videoBitDepth} bit -> {new_bitrate if self.settings.settings['auto_hdr_mode'] == 'True' else 8} bit\n"
+                QCoreApplication.translate("Main", "FPS:") + f" {round(self.videoFps, 0)} -> {round(self.videoFps * interpolateTimes, 0) if not self.sloMoModeCheckBox.isChecked() else round(self.videoFps, 0)}\n"
+                + QCoreApplication.translate("Main", "Resolution:") + f" {self.videoWidth}x{self.videoHeight} -> {self.videoWidth * scale}x{self.videoHeight * scale}\n"
+                + QCoreApplication.translate("Main", "Frame Count:") + f" {self.videoFrameCount} -> {int(round(self.videoFrameCount * interpolateTimes, 0))}\n"
+                + QCoreApplication.translate("Main", "Encoder:") + f" {self.videoEncoder} -> {self.settings.settings['encoder']}\n"
+                + QCoreApplication.translate("Main", "Container:") + f" {self.videoContainer} -> {self.settings.settings['video_container']}\n"
+                + QCoreApplication.translate("Main", "Color Space:") + f" {self.colorSpace} -> {self.colorSpace}\n"
+                + QCoreApplication.translate("Main", "Pixel Format:") + f" {self.settingsTab.in_pix_fmt} -> {self.settingsTab.out_pixel_fmt}\n"
+                + QCoreApplication.translate("Main", "HDR:") + f" {self.videoHDR} -> {self.videoHDR if self.settings.settings['auto_hdr_mode'] == 'True' else 'False'}\n"
+                + QCoreApplication.translate("Main", "Bit Depth:") + f" {self.videoBitDepth} bit -> {new_bitrate if self.settings.settings['auto_hdr_mode'] == 'True' else 8} bit\n"
             )
             
             self.inputVideoInfoTextEdit.setFontPointSize(10)
@@ -500,11 +500,11 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if not self.decompressCheckBox.isChecked():
             decompress = None
         if not self.isVideoLoaded:
-            NotificationOverlay("Video is not loaded!", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "Video is not loaded!"), self, timeout=1500)
             return 1
 
         if not interpolate and not upscale and not deblur and not denoise and not decompress:
-            NotificationOverlay("Please select at least one model!", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "Please select at least one model!"), self, timeout=1500)
             return 1
 
         backend = self.backendComboBox.currentText()
@@ -528,14 +528,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 )
                 if not dm_scene.downloadModel():
                     NotificationOverlay(
-                        "Unable to download scene detection model, please check your network and try again.",
+                        QCoreApplication.translate("Main", "Unable to download scene detection model, please check your network and try again."),
                         self,
                         timeout=1500,
                     )
                     return 1
             if not dm.downloadModel():
                 NotificationOverlay(
-                    "Unable to download model, please check your network and try again.",
+                    QCoreApplication.translate("Main", "Unable to download model, please check your network and try again."),
                     self,
                     timeout=1500,
                 )
@@ -555,7 +555,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 )
                 if not dm.downloadModel():
                     NotificationOverlay(
-                        "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again.",
+                        QCoreApplication.translate("Main", "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again."),
                         self,
                         timeout=2500,
                     )
@@ -569,7 +569,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             )
             if not dm.downloadModel():
                 NotificationOverlay(
-                    "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again.",
+                    QCoreApplication.translate("Main", "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again."),
                     self,
                     timeout=2500,
                 )
@@ -584,7 +584,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             )
             if not dm.downloadModel():
                 NotificationOverlay(
-                    "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again.",
+                    QCoreApplication.translate("Main", "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again."),
                     self,
                     timeout=2500,
                 )
@@ -598,7 +598,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             )
             if not dm.downloadModel():
                 NotificationOverlay(
-                    "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again.",
+                    QCoreApplication.translate("Main", "Unable to add to render queue.\nModel can't be downloaded.\nPlease check your network and try again."),
                     self,
                     timeout=2500,
                 )
@@ -671,7 +671,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
                 # check if file already exists in renderQueue
                 if any(item.outputPath == default_output_path for item in self.renderQueue.getQueue()):
-                    NotificationOverlay(f"Skipped (Already in queue): {default_output_path}", self, timeout=1500)
+                    NotificationOverlay(QCoreApplication.translate("Main", "Skipped (Already in queue): {}").format(default_output_path), self, timeout=1500)
                     continue
 
                 renderOptions = self.getCurrentRenderOptions(
@@ -691,7 +691,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         for renderOptions in self.renderQueue.getQueue():
             if output_path == renderOptions.outputPath:
-                NotificationOverlay("Output file already in queue!", self, timeout=1500)
+                NotificationOverlay(QCoreApplication.translate("Main", "Output file already in queue!"), self, timeout=1500)
                 return
 
         renderOptions = self.getCurrentRenderOptions()
@@ -699,7 +699,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             return
         # alert user that item has been added to queue
         NotificationOverlay(
-            f"{self.inputFileText.text()} Added to queue!", self, timeout=1500
+            QCoreApplication.translate("Main", "{} Added to queue!").format(self.inputFileText.text()), self, timeout=1500
         )
         self.renderQueue.add(renderOptions)
 
@@ -707,7 +707,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if not renderQueue:
             renderQueue = self.renderQueue
         if len(renderQueue.queue) == 0:
-            NotificationOverlay("Render queue is empty!", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "Render queue is empty!"), self, timeout=1500)
             return
         self.startRenderButton.setEnabled(False)
         self.VideoPreview.setVisible(False)
@@ -750,7 +750,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         if "{MULTIPLE_FILES}" in inputFile.strip().replace(" ", ""):
             return
         if inputFile == "":
-            NotificationOverlay("Please select a video file!", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "Please select a video file!"), self, timeout=1500)
             return
         if multi_file:
             self.outputFileText.setEnabled(False)
@@ -761,9 +761,9 @@ class MainWindow(QMainWindow, Ui_MainWindow):
                 if videoHandler.isValidVideo():
                    self.batchVideos.append(video)
             if self.batchVideos == 0:
-                NotificationOverlay("No valid videos found in the selected folder!", self, timeout=1500)
+                NotificationOverlay(QCoreApplication.translate("Main", "No valid videos found in the selected folder!"), self, timeout=1500)
                 return
-            NotificationOverlay("Loaded " + str(len(self.batchVideos)) + " videos.", self, timeout=1500)
+            NotificationOverlay(QCoreApplication.translate("Main", "Loaded {} videos.").format(len(self.batchVideos)), self, timeout=1500)
             self.inputFileText.setText(" { MULTIPLE_FILES } ")
             self.inputFileText.setEnabled(False)
             self.videoWidth = 0
@@ -785,7 +785,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
             if (
                 not videoHandler.isValidVideo()
             ):  # this handles case for invalid youtube link and invalid video file
-                NotificationOverlay("Not a valid input!", self, timeout=1500)
+                NotificationOverlay(QCoreApplication.translate("Main", "Not a valid input!"), self, timeout=1500)
                 return
             videoHandler.getData()
             self.videoWidth = videoHandler.width
@@ -824,10 +824,10 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
         """
 
-        fileFilter = "Video files (*.mp4 *.mov *.webm *.mkv);;All Files (*)"
+        fileFilter = QCoreApplication.translate("Main", "Video files (*.mp4 *.mov *.webm *.mkv);;All Files (*)")
         inputFile, _ = QFileDialog.getOpenFileName(
             parent=self,
-            caption="Select File",
+            caption=QCoreApplication.translate("Main", "Select File"),
             dir=self.settings.settings["last_input_folder_location"] if os.path.exists(self.settings.settings["last_input_folder_location"]) else self.homeDir,
             filter=fileFilter,
         )
@@ -837,7 +837,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
     def openBatchFiles(self):
         inputFolder = QFileDialog.getExistingDirectory(
             self,
-            caption="Select Input Directory",
+            caption=QCoreApplication.translate("Main", "Select Input Directory"),
             dir=self.homeDir,
         )
         self.loadVideo(inputFolder, multi_file=True)
@@ -850,17 +850,17 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         """
 
         if format == "pytorch":
-            fileFilter = "PyTorch Model (*.pth *.safetensors)"
+            fileFilter = QCoreApplication.translate("Main", "PyTorch Model (*.pth *.safetensors)")
 
             modelFile, _ = QFileDialog.getOpenFileName(
                 parent=self,
-                caption="Select PyTorch Model",
+                caption=QCoreApplication.translate("Main", "Select PyTorch Model"),
                 dir=self.homeDir,
                 filter=fileFilter,
             )
                
             if modelFile == "":
-                RegularQTPopup("Please select a model file!")
+                RegularQTPopup(QCoreApplication.translate("Main", "Please select a model file!"))
                 return
             
             outputModelPath = os.path.join(
@@ -870,34 +870,34 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             if os.path.isfile(outputModelPath):
                 NotificationOverlay(
-                    "Model imported successfully!\nPlease restart the app for the changes to take effect.",
+                    QCoreApplication.translate("Main", "Model imported successfully!\nPlease restart the app for the changes to take effect."),
                     self,
                     timeout=1500,
                 )
             else:
                 NotificationOverlay(
-                    "Failed to import model!\nPlease try again.", self, timeout=1500
+                    QCoreApplication.translate("Main", "Failed to import model!\nPlease try again."), self, timeout=1500
                 )
 
         elif format == "ncnn":
-            binFileFilter = "NCNN Bin (*.bin)"
+            binFileFilter = QCoreApplication.translate("Main", "NCNN Bin (*.bin)")
             modelBinFile, _ = QFileDialog.getOpenFileName(
                 parent=self,
-                caption="Select NCNN Bin",
+                caption=QCoreApplication.translate("Main", "Select NCNN Bin"),
                 dir=self.homeDir,
                 filter=binFileFilter,
             )
             if modelBinFile == "":
-                RegularQTPopup("Please select a bin file!")
+                RegularQTPopup(QCoreApplication.translate("Main", "Please select a bin file!"))
                 return
             modelParamFile, _ = QFileDialog.getOpenFileName(
                 parent=self,
-                caption="Select NCNN Param",
+                caption=QCoreApplication.translate("Main", "Select NCNN Param"),
                 dir=os.path.dirname(modelBinFile),
                 filter=os.path.basename(modelBinFile).replace(".bin", ".param"),
             )
             if modelParamFile == "":
-                RegularQTPopup("Please select a param file!")
+                RegularQTPopup(QCoreApplication.translate("Main", "Please select a param file!"))
                 return
             outputModelFolder = os.path.join(
                 CUSTOM_MODELS_PATH,
@@ -915,14 +915,14 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
             if os.path.isfile(outputBinPath) and os.path.isfile(outputParamPath):
                 NotificationOverlay(
-                    "Model imported successfully!\nPlease restart the app for the changes to take effect.",
+                    QCoreApplication.translate("Main", "Model imported successfully!\nPlease restart the app for the changes to take effect."),
                     self,
                     timeout=1500,
                 )
 
             else:
                 NotificationOverlay(
-                    "Failed to import model!\nPlease try again.", self, timeout=1500
+                    QCoreApplication.translate("Main", "Failed to import model!\nPlease try again."), self, timeout=1500
                 )
 
        
@@ -937,7 +937,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         """
         outputFolder = QFileDialog.getExistingDirectory(
             self,
-            caption="Select Output Directory",
+            caption=QCoreApplication.translate("Main", "Select Output Directory"),
             dir=str(os.path.dirname(self.inputFileText.text())) if (self.isVideoLoaded and len(self.batchVideos) == 0 and os.path.exists(os.path.dirname(self.inputFileText.text()))) else self.homeDir,
         )
         self.outputFileText.setText(
@@ -949,7 +949,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         reply = QMessageBox.question(
             self,
             "",
-            "Are you sure you want to exit?",
+            QCoreApplication.translate("Main", "Are you sure you want to exit?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # type: ignore
         )
@@ -965,10 +965,15 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 def load_translation(app):
     """日本語化フォーク：OS の言語が日本語なら translations/ja.qm を読み込む"""
-    from PySide6.QtCore import QLocale, QTranslator
+    from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
 
     if QLocale.system().language() != QLocale.Language.Japanese:
         return
+    # Qt 本体の標準ボタン（Yes / No など）の訳
+    qt_translator = QTranslator(app)
+    if qt_translator.load("qtbase_ja", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        app.installTranslator(qt_translator)
+    # アプリの訳
     base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
     translator = QTranslator(app)
     if translator.load(os.path.join(base_dir, "translations", "ja.qm")):

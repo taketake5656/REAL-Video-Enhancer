@@ -7,7 +7,7 @@ from multiprocessing import shared_memory
 
 from PySide6 import QtGui
 from PySide6.QtGui import QPixmap, QPainter, QPainterPath, QColor, QFontMetrics
-from PySide6.QtCore import Qt, QSize, QUrl
+from PySide6.QtCore import Qt, QSize, QUrl, QCoreApplication
 from PySide6.QtWidgets import QMessageBox
 
 from .RenderQueue import RenderQueue
@@ -56,7 +56,7 @@ class ProcessTab:
         self.isPaused = False
         self.userKilled = False
         self.currentRenderOptions = None
-        self.status = "Idle"
+        self.status = QCoreApplication.translate("ProcessTab", "Idle")
         self.animationHandler = AnimationHandler()
         self.tileUpAnimationHandler = AnimationHandler()
         self.tileDownAnimationHandler = AnimationHandler()
@@ -221,7 +221,7 @@ class ProcessTab:
         reply = QMessageBox.question(
             self.parent,
             "",
-            "Output files in render queue already exist, do you want to overwrite?",
+            QCoreApplication.translate("ProcessTab", "Output files in render queue already exist, do you want to overwrite?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,  # type: ignore
         )
@@ -339,10 +339,10 @@ class ProcessTab:
                         )
                         self.fps = re.search(r"FPS: (\d+)", line).group(1)
                         self.eta = re.search(r"ETA: (.+)", line).group(1)
-                        self.status = "Rendering"
+                        self.status = QCoreApplication.translate("ProcessTab", "Rendering")
 
                     if "this may take a while" in line.lower():
-                        self.status = "Building Engine, this may take a while."
+                        self.status = QCoreApplication.translate("ProcessTab", "Building Engine, this may take a while.")
 
 
                     if any(char.isalpha() for char in line):
@@ -377,7 +377,7 @@ class ProcessTab:
             log("All render processes completed successfully")
         else:
             log("Some render processes failed: Error code: " + str(self.return_codes))
-            RegularQTPopup("Rendering failed! Please check the logs tab!")
+            RegularQTPopup(QCoreApplication.translate("ProcessTab", "Rendering failed! Please check the logs tab!"))
         # Have to swap the visibility of these here otherwise crash for some reason
         hide_layout_widgets(self.parent.onRenderButtonsContiainer)
         self.parent.startRenderButton.setEnabled(True)
@@ -388,9 +388,9 @@ class ProcessTab:
         self.parent.startRenderButton.clicked.connect(self.parent.startRender)
         self.parent.enableProcessPage()
         self.parent.startRenderButton.setVisible(True)
-        self.parent.FPS.setText("FPS: ")
-        self.parent.ETA.setText("ETA: ")
-        self.parent.STATUS.setText("Status: ")
+        self.parent.FPS.setText(QCoreApplication.translate("ProcessTab", "FPS: {}").format(""))
+        self.parent.ETA.setText(QCoreApplication.translate("ProcessTab", "ETA: {}").format(""))
+        self.parent.STATUS.setText(QCoreApplication.translate("ProcessTab", "Status: {}").format(""))
         self.parent.renderQueue.clear()
         if self.currentRenderOptions.isPreview:
             from PySide6.QtMultimedia import QMediaPlayer
@@ -487,16 +487,16 @@ class ProcessTab:
             self.parent.progressBar.setValue(self.currentFrame)
             if self.fps != 0:
                 self.parent.FPS.setVisible(True)
-                self.parent.FPS.setText(f"FPS: {self.fps}")
+                self.parent.FPS.setText(QCoreApplication.translate("ProcessTab", "FPS: {}").format(self.fps))
             else:
                 self.parent.FPS.setVisible(False)
             if self.eta != 0:
                 self.parent.ETA.setVisible(True)
-                self.parent.ETA.setText(f"ETA: {self.eta}")
+                self.parent.ETA.setText(QCoreApplication.translate("ProcessTab", "ETA: {}").format(self.eta))
             else:
                 self.parent.ETA.setVisible(False)
-            status = "Paused" if self.isPaused else self.status
-            self.parent.STATUS.setText(f"Status: {status}")
+            status = QCoreApplication.translate("ProcessTab", "Paused") if self.isPaused else self.status
+            self.parent.STATUS.setText(QCoreApplication.translate("ProcessTab", "Status: {}").format(status))
         if not qimage.isNull():
             label_width = self.parent.previewLabel.width()
             label_height = self.parent.previewLabel.height()

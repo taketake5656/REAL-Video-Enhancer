@@ -473,13 +473,13 @@ class SettingUpBackendPopup(QtWidgets.QDialog):
     def __init__(
         self,
         command: list,
-        title: str = "Setting Up Backend",
+        title: str = None,
         progressBarLength: int = None,
     ):
         super().__init__()
         self.command = command
         self.totalCommandOutput = ""
-        self.title = title
+        self.title = title if title else QCoreApplication.translate("QTcustom", "Setting Up Backend")
         self.totalIters = 0
         self.progressBarLength = progressBarLength
         self.output = None
@@ -556,13 +556,13 @@ class DisplayCommandOutputPopup(QtWidgets.QDialog):
     def __init__(
         self,
         command: str,
-        title: str = "Running Command",
+        title: str = None,
         progressBarLength: int = None,
     ):
         super().__init__()
         self.command = command
         self.totalCommandOutput = ""
-        self.title = title
+        self.title = title if title else QCoreApplication.translate("QTcustom", "Running Command")
         self.totalIters = 0
         self.progressBarLength = progressBarLength
         self.setup_ui()
@@ -615,7 +615,7 @@ class DisplayCommandOutputPopup(QtWidgets.QDialog):
         self.horizontalLayout.addItem(spacerItem)
         self.pushButton = QtWidgets.QPushButton(parent=self.widget)
         self.pushButton.setObjectName("pushButton")
-        self.pushButton.setText("Cancel")
+        self.pushButton.setText(QCoreApplication.translate("QTcustom", "Cancel"))
         self.pushButton.clicked.connect(self.closeEvent)
         self.horizontalLayout.addWidget(self.pushButton)
         self.gridLayout.addWidget(self.widget, 2, 0, 1, 1)
@@ -671,10 +671,10 @@ class TextOutputPopup(QtWidgets.QDialog):
     Simple popup to display text information
     """
 
-    def __init__(self, message: str, title: str = "Information"):
+    def __init__(self, message: str, title: str = None):
         super().__init__()
         self.message = message
-        self.title = title
+        self.title = title if title else QCoreApplication.translate("QTcustom", "Information")
         self.setup_ui()
         self.setLayout(self.gridLayout)
         self.exec()
@@ -738,7 +738,7 @@ class RegularQTPopup(QtWidgets.QDialog):
         button_layout.addItem(spacer)
         
         # Create and add OK button
-        ok_button = QtWidgets.QPushButton("OK")
+        ok_button = QtWidgets.QPushButton(QCoreApplication.translate("QTcustom", "OK"))
         ok_button.clicked.connect(self.close)
         button_layout.addWidget(ok_button)
         
@@ -792,14 +792,14 @@ class IndependentQTPopup(QtWidgets.QDialog):
 
 def NetworkCheckPopup(hostname="https://raw.githubusercontent.com") -> bool:
     if not networkCheck(hostname=hostname):
-        RegularQTPopup("No Network Connection")
+        RegularQTPopup(QCoreApplication.translate("QTcustom", "No Network Connection"))
         return False
     # return true if network connection
     return True
 
 def needs_network_else_exit():
     if not HAS_NETWORK_ON_STARTUP:
-        RegularQTPopup("Network is required for this action!\nPlease connect to a network.")
+        RegularQTPopup(QCoreApplication.translate("QTcustom", "Network is required for this action!\nPlease connect to a network."))
         os._exit(1)
 
 

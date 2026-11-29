@@ -2,6 +2,336 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja_JP">
 <context>
+    <name>Backendhandler</name>
+    <message>
+        <location filename="../src/Backendhandler.py" line="32"/>
+        <source>ERROR DETECTED IN BACKEND SETUP!
+{}</source>
+        <translation>バックエンドのセットアップでエラーを検出
+{}</translation>
+    </message>
+    <message>
+        <location filename="../src/Backendhandler.py" line="32"/>
+        <source>FATAL ERROR</source>
+        <translation>致命的なエラー</translation>
+    </message>
+</context>
+<context>
+    <name>DownloadDeps</name>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="100"/>
+        <source>Downloading Backend</source>
+        <translation>バックエンドをダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="154"/>
+        <source>Downloading Python {}</source>
+        <translation>Python {} をダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="172"/>
+        <source>Update Python?</source>
+        <translation>Python の更新</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="173"/>
+        <source>The installed version of Python is older than the current version of RVE. Update?</source>
+        <translation>インストール済みの Python が、この RVE に必要なバージョンより古い状態。更新する？</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="211"/>
+        <source>Downloading FFMpeg</source>
+        <translation>FFmpeg をダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="229"/>
+        <source>Downloading VCRedist</source>
+        <translation>VC++ 再頒布可能パッケージをダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="245"/>
+        <source>Failed to launch VCRedist installer. Please run it manually.</source>
+        <translation>VC++ 再頒布可能パッケージのインストーラーを起動できず。手動で実行が必要。</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="248"/>
+        <source>Error launching VCRedist installer: {}
+The installer will now close.</source>
+        <translation>VC++ 再頒布可能パッケージのインストーラー起動エラー：{}
+インストーラーを終了。</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="318"/>
+        <source>Download Dependencies</source>
+        <translation>依存関係のダウンロード</translation>
+    </message>
+    <message>
+        <location filename="../src/DownloadDeps.py" line="333"/>
+        <source>Purging Cache</source>
+        <translation>キャッシュを削除中</translation>
+    </message>
+</context>
+<context>
+    <name>DownloadModels</name>
+    <message>
+        <location filename="../src/DownloadModels.py" line="46"/>
+        <source>Downloading: {}</source>
+        <translation>ダウンロード中：{}</translation>
+    </message>
+</context>
+<context>
+    <name>DownloadTab</name>
+    <message>
+        <location filename="../src/ui/DownloadTab.py" line="121"/>
+        <source>Are you sure you want to uninstall?</source>
+        <translation>アンインストールする？</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DownloadTab.py" line="194"/>
+        <source>Please select a valid PyTorch version from the dropdown.</source>
+        <translation>一覧から有効な PyTorch バージョンを選択。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DownloadTab.py" line="213"/>
+        <source>Download Complete
+Please restart the application to apply changes.</source>
+        <translation>ダウンロード完了
+変更の反映にはアプリの再起動が必要。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/DownloadTab.py" line="215"/>
+        <source>Download Failed!
+Please check logs for more info.</source>
+        <translation>ダウンロード失敗
+詳細はログを確認。</translation>
+    </message>
+</context>
+<context>
+    <name>Main</name>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="178"/>
+        <source>Do you want to use simple installation?
+(Recommended for most users)</source>
+        <translation>かんたんインストールを使う？
+（ほとんどの場合はこちらを推奨）</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="195"/>
+        <source>Please install at least one backend to enable processing.</source>
+        <translation>処理を行うには、バックエンドを 1 つ以上インストールする必要あり。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="275"/>
+        <source>Welcome to REAL Video Enhancer!
+Please install at least one backend to get started.</source>
+        <translation>REAL Video Enhancer へようこそ
+まずバックエンドを 1 つ以上インストール。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="312"/>
+        <source>End time must be greater than start time!</source>
+        <translation>終了時間は開始時間より後に設定。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="369"/>
+        <source>FPS:</source>
+        <translation>FPS：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="370"/>
+        <source>Resolution:</source>
+        <translation>解像度：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="371"/>
+        <source>Frame Count:</source>
+        <translation>フレーム数：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="372"/>
+        <source>Encoder:</source>
+        <translation>エンコーダー：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="373"/>
+        <source>Container:</source>
+        <translation>コンテナ：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="374"/>
+        <source>Color Space:</source>
+        <translation>色空間：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="375"/>
+        <source>Pixel Format:</source>
+        <translation>ピクセルフォーマット：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="376"/>
+        <source>HDR:</source>
+        <translation>HDR：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="377"/>
+        <source>Bit Depth:</source>
+        <translation>ビット深度：</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="503"/>
+        <source>Video is not loaded!</source>
+        <translation>動画が未読み込み。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="507"/>
+        <source>Please select at least one model!</source>
+        <translation>モデルを 1 つ以上選択。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="531"/>
+        <source>Unable to download scene detection model, please check your network and try again.</source>
+        <translation>シーン検出モデルをダウンロードできず。ネットワークを確認して再試行。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="538"/>
+        <source>Unable to download model, please check your network and try again.</source>
+        <translation>モデルをダウンロードできず。ネットワークを確認して再試行。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="558"/>
+        <location filename="../REAL-Video-Enhancer.py" line="572"/>
+        <location filename="../REAL-Video-Enhancer.py" line="587"/>
+        <location filename="../REAL-Video-Enhancer.py" line="601"/>
+        <source>Unable to add to render queue.
+Model can&apos;t be downloaded.
+Please check your network and try again.</source>
+        <translation>レンダーキューに追加できず。
+モデルをダウンロードできない状態。
+ネットワークを確認して再試行。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="674"/>
+        <source>Skipped (Already in queue): {}</source>
+        <translation>スキップ（キューに追加済み）：{}</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="694"/>
+        <source>Output file already in queue!</source>
+        <translation>この出力ファイルはキューに追加済み。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="702"/>
+        <source>{} Added to queue!</source>
+        <translation>{} をキューに追加</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="710"/>
+        <source>Render queue is empty!</source>
+        <translation>レンダーキューが空。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="753"/>
+        <source>Please select a video file!</source>
+        <translation>動画ファイルを選択。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="764"/>
+        <source>No valid videos found in the selected folder!</source>
+        <translation>選択したフォルダーに有効な動画なし。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="766"/>
+        <source>Loaded {} videos.</source>
+        <translation>動画 {} 本を読み込み済み</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="788"/>
+        <source>Not a valid input!</source>
+        <translation>無効な入力。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="828"/>
+        <source>Video files (*.mp4 *.mov *.webm *.mkv);;All Files (*)</source>
+        <translation>動画ファイル (*.mp4 *.mov *.webm *.mkv);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="830"/>
+        <source>Select File</source>
+        <translation>ファイル選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="840"/>
+        <source>Select Input Directory</source>
+        <translation>入力フォルダー選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="855"/>
+        <source>PyTorch Model (*.pth *.safetensors)</source>
+        <translation>PyTorch モデル (*.pth *.safetensors)</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="857"/>
+        <source>Select PyTorch Model</source>
+        <translation>PyTorch モデル選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="863"/>
+        <source>Please select a model file!</source>
+        <translation>モデルファイルを選択。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="873"/>
+        <location filename="../REAL-Video-Enhancer.py" line="918"/>
+        <source>Model imported successfully!
+Please restart the app for the changes to take effect.</source>
+        <translation>モデルの読み込み完了
+反映にはアプリの再起動が必要。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="879"/>
+        <location filename="../REAL-Video-Enhancer.py" line="925"/>
+        <source>Failed to import model!
+Please try again.</source>
+        <translation>モデルの読み込み失敗
+もう一度やり直し。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="884"/>
+        <source>NCNN Bin (*.bin)</source>
+        <translation>NCNN Bin (*.bin)</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="886"/>
+        <source>Select NCNN Bin</source>
+        <translation>NCNN の .bin を選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="891"/>
+        <source>Please select a bin file!</source>
+        <translation>.bin ファイルを選択。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="895"/>
+        <source>Select NCNN Param</source>
+        <translation>NCNN の .param を選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="900"/>
+        <source>Please select a param file!</source>
+        <translation>.param ファイルを選択。</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="940"/>
+        <source>Select Output Directory</source>
+        <translation>出力フォルダー選択</translation>
+    </message>
+    <message>
+        <location filename="../REAL-Video-Enhancer.py" line="952"/>
+        <source>Are you sure you want to exit?</source>
+        <translation>終了する？</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <location filename="../testRVEInterface.ui" line="38"/>
@@ -943,6 +1273,165 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <location filename="../testRVEInterface.ui" line="6300"/>
         <source>DirectML - NOT IMPLEMENTED YET (All DirectX12 capable GPUs, faster inference, small download, Windows only)</source>
         <translation>DirectML - 未実装（DirectX 12 対応の全 GPU、推論は高速、ダウンロード小、Windows のみ）</translation>
+    </message>
+</context>
+<context>
+    <name>ModelHandler</name>
+    <message>
+        <location filename="../src/ModelHandler.py" line="703"/>
+        <source>Failed to import any backends!, please try to reinstall the app!</source>
+        <translation>バックエンドを読み込めず。アプリの再インストールが必要。</translation>
+    </message>
+</context>
+<context>
+    <name>ProcessTab</name>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="60"/>
+        <source>Idle</source>
+        <translation>待機中</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="224"/>
+        <source>Output files in render queue already exist, do you want to overwrite?</source>
+        <translation>レンダーキューの出力ファイルが既に存在。上書きする？</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="344"/>
+        <source>Rendering</source>
+        <translation>レンダリング中</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="348"/>
+        <source>Building Engine, this may take a while.</source>
+        <translation>エンジン生成中（時間がかかる場合あり）</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="380"/>
+        <source>Rendering failed! Please check the logs tab!</source>
+        <translation>レンダリング失敗。ログタブを確認。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="391"/>
+        <location filename="../src/ui/ProcessTab.py" line="490"/>
+        <source>FPS: {}</source>
+        <translation>FPS：{}</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="392"/>
+        <location filename="../src/ui/ProcessTab.py" line="495"/>
+        <source>ETA: {}</source>
+        <translation>残り時間：{}</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="393"/>
+        <location filename="../src/ui/ProcessTab.py" line="499"/>
+        <source>Status: {}</source>
+        <translation>状態：{}</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/ProcessTab.py" line="498"/>
+        <source>Paused</source>
+        <translation>一時停止中</translation>
+    </message>
+</context>
+<context>
+    <name>QTcustom</name>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="483"/>
+        <source>Setting Up Backend</source>
+        <translation>バックエンドのセットアップ中</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="566"/>
+        <source>Running Command</source>
+        <translation>コマンド実行中</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="618"/>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="678"/>
+        <source>Information</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="741"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="795"/>
+        <source>No Network Connection</source>
+        <translation>ネットワーク接続なし</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/QTcustom.py" line="802"/>
+        <source>Network is required for this action!
+Please connect to a network.</source>
+        <translation>この操作にはネットワーク接続が必要。
+ネットワークに接続して再試行。</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsTab</name>
+    <message>
+        <location filename="../src/ui/SettingsTab.py" line="275"/>
+        <source>No videos folder
+Setting default output folder to home directory.</source>
+        <translation>ビデオフォルダーなし
+既定の出力フォルダーをホームフォルダーに設定。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsTab.py" line="280"/>
+        <source>No permissions to export here!
+Setting default output folder to home directory.</source>
+        <translation>ここへの書き込み権限なし
+既定の出力フォルダーをホームフォルダーに設定。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsTab.py" line="374"/>
+        <source>Select Folder</source>
+        <translation>フォルダー選択</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/SettingsTab.py" line="386"/>
+        <source>No permissions to export here!</source>
+        <translation>ここへの書き込み権限なし。</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <location filename="../src/ui/Updater.py" line="41"/>
+        <source>Python not found! Downloading Python...</source>
+        <translation>Python が見つからず。Python をダウンロード。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Updater.py" line="58"/>
+        <source>No network connection found! Please connect to the internet to update Python.</source>
+        <translation>ネットワーク接続なし。Python の更新にはインターネット接続が必要。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Updater.py" line="88"/>
+        <source>No network connection found! Please connect to the internet to update the backend.</source>
+        <translation>ネットワーク接続なし。バックエンドの更新にはインターネット接続が必要。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Updater.py" line="120"/>
+        <source>Downloading {}</source>
+        <translation>{} をダウンロード中</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Updater.py" line="182"/>
+        <source>Update complete! Please restart the app.</source>
+        <translation>更新完了。アプリの再起動が必要。</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/Updater.py" line="184"/>
+        <source>No update available!</source>
+        <translation>更新なし。</translation>
     </message>
 </context>
 </TS>

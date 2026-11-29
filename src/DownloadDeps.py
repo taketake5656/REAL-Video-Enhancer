@@ -30,6 +30,7 @@ from .ui.QTcustom import (
     RegularQTPopup,
     needs_network_else_exit,
 )
+from PySide6.QtCore import QCoreApplication
 import os
 import subprocess
 
@@ -96,7 +97,7 @@ class Backend(Dependency):
             return
         needs_network_else_exit()
         download_link = self.get_download_link()
-        DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title="Downloading Backend")
+        DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title=QCoreApplication.translate("DownloadDeps", "Downloading Backend"))
         extractTarGZ(self.download_path)
     
     def get_if_update_available(self) -> bool:
@@ -150,7 +151,7 @@ class Python(Dependency):
         needs_network_else_exit()
         download_link = self.get_download_link()
         FileHandler.createDirectory(os.path.dirname(self.download_path))
-        DownloadProgressPopup(link = download_link, downloadLocation=self.download_path, title = f"Downloading Python {PYTHON_VERSION}")
+        DownloadProgressPopup(link = download_link, downloadLocation=self.download_path, title = QCoreApplication.translate("DownloadDeps", "Downloading Python {}").format(PYTHON_VERSION))
         extractTarGZ(self.download_path)
     
     def get_version(self):
@@ -168,8 +169,8 @@ class Python(Dependency):
         if is_update:
             reply = QMessageBox.question(
                 None,
-                "Update Python?",
-                "The installed version of Python is older than the current version of RVE. Update?",
+                QCoreApplication.translate("DownloadDeps", "Update Python?"),
+                QCoreApplication.translate("DownloadDeps", "The installed version of Python is older than the current version of RVE. Update?"),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.No,  # type: ignore
             )
@@ -207,7 +208,7 @@ class FFMpeg(Dependency):
         needs_network_else_exit()
 
         download_link = self.get_download_link()
-        DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title="Downloading FFMpeg")
+        DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title=QCoreApplication.translate("DownloadDeps", "Downloading FFMpeg"))
         FileHandler.createDirectory(os.path.dirname(self.installed_path))
         FileHandler.moveFile(self.download_path, self.installed_path)
         FileHandler.makeExecutable(self.installed_path)
@@ -225,7 +226,7 @@ class VCRedList(Dependency):
             needs_network_else_exit()
 
             download_link = self.get_download_link()
-            DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title="Downloading VCRedist")
+            DownloadProgressPopup(link=download_link, downloadLocation=self.download_path, title=QCoreApplication.translate("DownloadDeps", "Downloading VCRedist"))
             
             # Use ShellExecute to properly handle admin elevation
             import ctypes
@@ -240,11 +241,11 @@ class VCRedList(Dependency):
                 )
                 if result <= 32:  # Error codes are <= 32
                     RegularQTPopup(
-                        "Failed to launch VCRedist installer. Please run it manually."
+                        QCoreApplication.translate("DownloadDeps", "Failed to launch VCRedist installer. Please run it manually.")
                     )
             except Exception as e:
                 RegularQTPopup(
-                    f"Error launching VCRedist installer: {str(e)}\nThe installer will now close."
+                    QCoreApplication.translate("DownloadDeps", "Error launching VCRedist installer: {}\nThe installer will now close.").format(str(e))
                 )
 
 
@@ -314,7 +315,7 @@ class DownloadDependencies:
 
         d = DisplayCommandOutputPopup(
             command=command,
-            title="Download Dependencies",
+            title=QCoreApplication.translate("DownloadDeps", "Download Dependencies"),
             progressBarLength=totalDeps,
         )
 
@@ -329,7 +330,7 @@ class DownloadDependencies:
         ]
         DisplayCommandOutputPopup(
             command=command,
-            title="Purging Cache",
+            title=QCoreApplication.translate("DownloadDeps", "Purging Cache"),
             progressBarLength=1,
         )
         if origTemp:

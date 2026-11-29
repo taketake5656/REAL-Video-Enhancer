@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import os
 
 from .constants import MODELS_PATH
@@ -42,7 +43,7 @@ class DownloadModel:
             "https://github.com/TNTwise/real-video-enhancer-models/releases/download/models/"
             + self.downloadModelFile
         )
-        title = "Downloading: " + self.downloadModelFile
+        title = QCoreApplication.translate("DownloadModels", "Downloading: {}").format(self.downloadModelFile)
         DownloadProgressPopup(
             link=url, title=title, downloadLocation=self.downloadModelPath
         )

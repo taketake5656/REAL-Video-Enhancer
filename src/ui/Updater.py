@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import requests
 import re
 import os
@@ -37,7 +38,7 @@ class PythonUpdater:
         try:
             output = subprocess.run([PYTHON_EXECUTABLE_PATH, "--version"], check=True, capture_output=True, text=True)
         except subprocess.CalledProcessError: # if python is not found
-            RegularQTPopup("Python not found! Downloading Python...")
+            RegularQTPopup(QCoreApplication.translate("Updater", "Python not found! Downloading Python..."))
             self.deps.downloadPython(mode="Downloading")
         output = output.stdout.strip().split(" ")[1] # this extracts the version number from the output
         return output
@@ -54,7 +55,7 @@ class PythonUpdater:
             self.deps.downloadPython(mode="Updating")
             self.current_python_version = self.get_current_python_version()
         else:
-            RegularQTPopup("No network connection found! Please connect to the internet to update Python.")        
+            RegularQTPopup(QCoreApplication.translate("Updater", "No network connection found! Please connect to the internet to update Python."))        
             
 class BackendUpdater:
     def __init__(self):
@@ -84,7 +85,7 @@ class BackendUpdater:
             FileHandler.removeFolder(BACKEND_PATH) # remove the old backend directory
             self.deps.downloadBackend()
         else:
-            RegularQTPopup("No network connection found! Please connect to the internet to update the backend.")
+            RegularQTPopup(QCoreApplication.translate("Updater", "No network connection found! Please connect to the internet to update the backend."))
 
 
 class ApplicationUpdater:
@@ -116,7 +117,7 @@ class ApplicationUpdater:
         DownloadProgressPopup(
             link=self.download_url,
             downloadLocation=full_download_path,
-            title=f"Downloading {self.tag}",
+            title=QCoreApplication.translate("Updater", "Downloading {}").format(self.tag),
         )
         FileHandler.unzipFile(
             os.path.join(TEMP_DOWNLOAD_PATH, self.file_name), TEMP_DOWNLOAD_PATH
@@ -178,9 +179,9 @@ class ApplicationUpdater:
                 self.remove_old_files()
                 self.move_new_files()
                 self.make_exe_executable()
-                RegularQTPopup("Update complete! Please restart the app.")
+                RegularQTPopup(QCoreApplication.translate("Updater", "Update complete! Please restart the app."))
             else:
-                RegularQTPopup("No update available!")
+                RegularQTPopup(QCoreApplication.translate("Updater", "No update available!"))
 
 
 class DependencyUpdateChecker:

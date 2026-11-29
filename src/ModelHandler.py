@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import os
 import re
 
@@ -698,7 +699,7 @@ def getModels(backend:str):
             deblurModels = {}
         case _:
             RegularQTPopup(
-                "Failed to import any backends!, please try to reinstall the app!"
+                QCoreApplication.translate("ModelHandler", "Failed to import any backends!, please try to reinstall the app!")
             )
             errorAndLog("Failed to import any backends!")
             return {}

@@ -1,3 +1,4 @@
+from PySide6.QtCore import QCoreApplication
 import os
 
 from PySide6.QtWidgets import QMainWindow, QFileDialog
@@ -270,12 +271,12 @@ class SettingsTab:
         outputlocation = self.parent.output_folder_location.text()
         if not (os.path.exists(outputlocation) and os.path.isdir(outputlocation)):
             RegularQTPopup(
-                "No videos folder\nSetting default output folder to home directory."
+                QCoreApplication.translate("SettingsTab", "No videos folder\nSetting default output folder to home directory.")
             )
             outputlocation = HOME_PATH
         if not checkForWritePermissions(outputlocation):
             RegularQTPopup(
-                "No permissions to export here!\nSetting default output folder to home directory."
+                QCoreApplication.translate("SettingsTab", "No permissions to export here!\nSetting default output folder to home directory.")
             )
             outputlocation = HOME_PATH
 
@@ -370,7 +371,7 @@ class SettingsTab:
     def selectOutputFolder(self):
         outputFile = QFileDialog.getExistingDirectory(
             parent=self.parent,
-            caption="Select Folder",
+            caption=QCoreApplication.translate("SettingsTab", "Select Folder"),
             dir=os.path.expanduser("~"),
         )
         outputlocation = outputFile
@@ -382,7 +383,7 @@ class SettingsTab:
                 )
                 self.parent.output_folder_location.setText(outputlocation)
             else:
-                RegularQTPopup("No permissions to export here!")
+                RegularQTPopup(QCoreApplication.translate("SettingsTab", "No permissions to export here!"))
 
 
 class Settings:
